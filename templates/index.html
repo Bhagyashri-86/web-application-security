@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Security Assessment Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000012;
+        }
+
+        h1 {
+            color: #1d4ed8;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Security Assessment Engine</h1>
+        <p>Assess the security configuration of your authorized local lab.</p>
+
+        <form action="/scan" method="POST">
+            <label for="target">Authorized Target URL</label>
+            <input
+                type="text"
+                id="target"
+                name="target"
+                value="http://127.0.0.1:8081"
+                required
+            >
+
+            <label for="scan_type">Scan Type</label>
+            <select id="scan_type" name="scan_type">
+                <option value="public">Public Scan</option>
+                <option value="full" selected>Full Scan</option>
+            </select>
+
+            <button type="submit">Start Security Scan</button>
+        </form>
+    </div>
+</body>
+</html>

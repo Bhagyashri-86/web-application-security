@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Security Assessment Report</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 30px; color: #222; }
+h1 { color: #17365d; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 9px; text-align: left; }
+th { background: #17365d; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+</style>
+</head>
+<body>
+<h1>Security Assessment Report</h1>
+<p>Target: http://127.0.0.1:8081</p>
+<p>Scan type: full</p>
+<p>Status: completed</p>
+<p>Generated: 2026-12-25T19:49:22</p>
+
+<h2>Summary</h2>
+<p>Total: 8 |
+Pass: 4 |
+Fail: 4 |
+Inconclusive: 0 |
+Errors: 0</p>
+
+<h2>Findings</h2>
+<table>
+<thead>
+<tr>
+<th>Check ID</th><th>Title</th><th>Resource</th>
+<th>Authentication</th><th>Status</th><th>Evidence</th>
+<th>Explanation</th><th>Remediation</th>
+</tr>
+</thead>
+<tbody>
+
+        <tr>
+            <td>WEB-001</td>
+            <td>Clickjacking protection</td>
+            <td>/catalog</td>
+            <td>public</td>
+            <td>pass</td>
+            <td>Content-Security-Policy: frame-ancestors &#x27;none&#x27;; X-Frame-Options: Not present</td>
+            <td>A restrictive frame policy was found in the response.</td>
+            <td>Keep the frame policy restrictive and review trusted origins.</td>
+        </tr>
+        
+        <tr>
+            <td>WEB-002</td>
+            <td>MIME-sniffing protection</td>
+            <td>/catalog</td>
+            <td>public</td>
+            <td>pass</td>
+            <td>X-Content-Type-Options: nosniff</td>
+            <td>The response includes X-Content-Type-Options: nosniff.</td>
+            <td>Add the response header X-Content-Type-Options: nosniff.</td>
+        </tr>
+        
+        <tr>
+            <td>WEB-003</td>
+            <td>Session cookie HttpOnly</td>
+            <td>Login session cookie</td>
+            <td>analyst</td>
+            <td>fail</td>
+            <td>HttpOnly: Missing</td>
+            <td>The session cookie does not have the HttpOnly attribute.</td>
+            <td>Set the HttpOnly attribute on the session cookie.</td>
+        </tr>
+        
+        <tr>
+            <td>WEB-004</td>
+            <td>Session cookie SameSite</td>
+            <td>Login session cookie</td>
+            <td>analyst</td>
+            <td>pass</td>
+            <td>SameSite: lax</td>
+            <td>The cookie uses an explicit SameSite=Lax or Strict policy.</td>
+            <td>Set SameSite=Lax or SameSite=Strict according to the application&#x27;s needs.</td>
+        </tr>
+        
+        <tr>
+            <td>WEB-005</td>
+            <td>Unauthenticated profile access</td>
+            <td>/private/profile</td>
+            <td>public</td>
+            <td>pass</td>
+            <td>HTTP 401</td>
+            <td>The private profile rejected an unauthenticated request.</td>
+            <td>Require a valid authenticated session before returning private profile data.</td>
+        </tr>
+        
+        <tr>
+            <td>WEB-006</td>
+            <td>Admin-only access control</td>
+            <td>/admin</td>
+            <td>admin and analyst</td>
+            <td>fail</td>
+            <td>The analyst response contains the same synthetic admin record.</td>
+            <td>The analyst session received the admin-only record.</td>
+            <td>Enforce server-side role checks before returning admin-only records.</td>
+        </tr>
+        
+        <tr>
+            <td>WEB-007</td>
+            <td>Private profile cache control</td>
+            <td>/private/profile</td>
+            <td>analyst</td>
+            <td>fail</td>
+            <td>HTTP 200; Cache-Control: public, max-age=60</td>
+            <td>The authenticated profile response does not include Cache-Control: no-store.</td>
+            <td>Set Cache-Control: no-store on responses containing private profile data.</td>
+        </tr>
+        
+        <tr>
+            <td>WEB-008</td>
+            <td>Debug information disclosure</td>
+            <td>/diagnostics</td>
+            <td>public</td>
+            <td>fail</td>
+            <td>HTTP 500; debug_trace: Found</td>
+            <td>The diagnostics response exposes a debug_trace field.</td>
+            <td>Return a generic error response and keep stack traces and debug details out of client responses.</td>
+        </tr>
+        
+</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,9 @@
+﻿check_id,title,resource,auth_context,status,severity,evidence,explanation,remediation
+WEB-001,Clickjacking protection,/catalog,public,pass,,Content-Security-Policy: frame-ancestors 'none'; X-Frame-Options: Not present,A restrictive frame policy was found in the response.,Keep the frame policy restrictive and review trusted origins.
+WEB-002,MIME-sniffing protection,/catalog,public,pass,,X-Content-Type-Options: nosniff,The response includes X-Content-Type-Options: nosniff.,Add the response header X-Content-Type-Options: nosniff.
+WEB-003,Session cookie HttpOnly,Login session cookie,analyst,fail,medium,HttpOnly: Missing,The session cookie does not have the HttpOnly attribute.,Set the HttpOnly attribute on the session cookie.
+WEB-004,Session cookie SameSite,Login session cookie,analyst,pass,,SameSite: lax,The cookie uses an explicit SameSite=Lax or Strict policy.,Set SameSite=Lax or SameSite=Strict according to the application's needs.
+WEB-005,Unauthenticated profile access,/private/profile,public,pass,,HTTP 401,The private profile rejected an unauthenticated request.,Require a valid authenticated session before returning private profile data.
+WEB-006,Admin-only access control,/admin,admin and analyst,fail,critical,The analyst response contains the same synthetic admin record.,The analyst session received the admin-only record.,Enforce server-side role checks before returning admin-only records.
+WEB-007,Private profile cache control,/private/profile,analyst,fail,medium,"HTTP 200; Cache-Control: public, max-age=60",The authenticated profile response does not include Cache-Control: no-store.,Set Cache-Control: no-store on responses containing private profile data.
+WEB-008,Debug information disclosure,/diagnostics,public,fail,medium,HTTP 500; debug_trace: Found,The diagnostics response exposes a debug_trace field.,Return a generic error response and keep stack traces and debug details out of client responses.
